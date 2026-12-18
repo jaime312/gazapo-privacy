@@ -173,6 +173,15 @@
 
         <h2>7. Protección de menores</h2>
         <p>Gazapo está pensado para público general, pero no recopila conscientemente datos personales de menores por debajo de la edad mínima de consentimiento digital aplicable (14 años en España conforme a la LOPDGDD; 13–16 según país) sin autorización de sus padres o tutores legales. Si detectas que un menor ha facilitado datos sin permiso, escríbenos para eliminarlos de inmediato.</p>
+
+        <h2 id="eliminacion">8. Eliminación de cuenta y datos (Google Play &amp; Apple)</h2>
+        <p>Puedes eliminar tu cuenta y todos los datos personales asociados a <strong>Gazapo</strong> en cualquier momento, tanto desde la propia aplicación como por vía web/correo electrónico si ya la desinstalaste:</p>
+        <ul>
+          <li><strong>Desde la app (efecto inmediato):</strong> abre <em>Perfil → Borrar mi progreso / Eliminar cuenta</em> y confirma. La app ejecuta automáticamente <code>/api/user/purge</code> en nuestros servidores y limpia todo el almacenamiento local (<code>localStorage</code>, cola pendiente e <code>IndexedDB</code>).</li>
+          <li><strong>Sin acceso a la app (solicitud web/email):</strong> envía un correo a <a href="mailto:gazapoapp@gmail.com?subject=Solicitud%20de%20eliminaci%C3%B3n%20de%20cuenta%20y%20datos%20-%20Gazapo">gazapoapp@gmail.com</a> indicando tu alias o identificador de usuario (o el correo de Apple Sign-In si lo vinculaste). Ejecutaremos la eliminación completa en un plazo máximo de <strong>30 días</strong> (habitualmente en menos de 72 horas).</li>
+          <li><strong>Datos eliminados de inmediato:</strong> perfil de usuario, identificador de Apple/Google Sign-In, alias visible, token push, historial de partidas y puntuaciones, valoraciones de vídeos, registros de recompensas publicitarias y eventos de analítica vinculados a tu usuario.</li>
+          <li><strong>Datos anonimizados o conservados por obligación legal/antifraude:</strong> los identificadores técnicos de recibo de compra (<code>order_ref</code>) y asientos contables de compras/propinas se <strong>desvinculan permanentemente</strong> de tu identidad (<code>user_id = NULL</code>) y las propuestas enviadas a la comunidad pasan a figurar como <em>Anónimo</em>. La telemetría agregada de toques sin identificador de usuario se purga automáticamente a los 30 días.</li>
+        </ul>
       </section>
 
       <section class="doc" id="terminos">
@@ -283,6 +292,15 @@
 
         <h2>7. Children's Privacy</h2>
         <p>Gazapo is designed for general audiences and does not knowingly collect personal data from children under the applicable digital age of consent (14 in Spain; 13–16 depending on jurisdiction) without parental consent. Contact us if you believe a child provided data without permission and we will remove it promptly.</p>
+
+        <h2 id="deletion">8. Account &amp; Data Deletion (Google Play &amp; Apple)</h2>
+        <p>You can delete your <strong>Gazapo</strong> account and all associated personal data at any time, either directly inside the app or via email if you have already uninstalled it:</p>
+        <ul>
+          <li><strong>In-app (immediate):</strong> go to <em>Profile → Reset progress / Delete account</em> and confirm. The app immediately invokes <code>/api/user/purge</code> on our servers and wipes all local storage (<code>localStorage</code>, pending sync queue, and <code>IndexedDB</code>).</li>
+          <li><strong>Web / email request (if uninstalled):</strong> email <a href="mailto:gazapoapp@gmail.com?subject=Account%20and%20Data%20Deletion%20Request%20-%20Gazapo">gazapoapp@gmail.com</a> with your display name, user ID, or linked Apple Sign-In email. We complete full deletion within <strong>30 days</strong> (typically within 72 hours).</li>
+          <li><strong>Data deleted immediately:</strong> user profile, Apple/Google Sign-In identifier, display name, push token, gameplay records and scores, video ratings, ad reward logs, and user-linked analytics events.</li>
+          <li><strong>Data anonymized or retained for legal/anti-fraud obligations:</strong> technical IAP receipt references (<code>order_ref</code>) and purchase/tip accounting entries are <strong>permanently unlinked</strong> from your identity (<code>user_id = NULL</code>), and community submissions are anonymized. Anonymous tap telemetry is automatically purged after 30 days.</li>
+        </ul>
       </section>
 
       <section class="doc" id="terms">
