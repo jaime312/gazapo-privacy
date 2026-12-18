@@ -1,83 +1,358 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="assets/icon-96.png">
-    <title>Política de Privacidad - Gazapo</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            line-height: 1.6;
-            color: #333;
-        }
-        h1 { color: #1e293b; }
-        h2 { color: #3b82f6; margin-top: 30px; }
-        h3 { color: #64748b; margin-top: 20px; }
-        ul { margin: 10px 0; }
-        li { margin: 5px 0; }
-        .updated { color: #64748b; font-size: 14px; margin-top: 30px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f17">
+  <title>Gazapo — Privacidad, Términos de Uso y Aviso Legal</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --bd: #243247;
+      --tx: #e8eef9;
+      --mut: #94a3b8;
+      --acc: #a78bfa;
+      --acc2: #38bdf8;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --bd: #e2e8f0;
+        --tx: #0f172a;
+        --mut: #475569;
+        --acc: #6d28d9;
+        --acc2: #0284c7;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      padding: 20px 16px 64px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    .brand { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+    .brand span { color: var(--acc); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active, .pill:hover {
+      border-color: var(--acc);
+      color: var(--acc);
+    }
+    section.doc {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      padding: 24px 22px;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.25; }
+    h2 { margin: 22px 0 8px; font-size: 17px; color: var(--acc); }
+    p { margin: 8px 0; }
+    ul { margin: 8px 0 12px; padding-left: 20px; }
+    li { margin: 5px 0; }
+    a { color: var(--acc2); }
+    .meta { color: var(--mut); font-size: 13px; margin-bottom: 14px; }
+    .box {
+      border-left: 3px solid var(--acc);
+      padding: 10px 14px;
+      background: rgba(167, 139, 250, 0.08);
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .hidden { display: none !important; }
+    footer { text-align: center; color: var(--mut); font-size: 13px; margin-top: 28px; }
+  </style>
 </head>
 <body>
-    <h1>Política de Privacidad - Gazapo</h1>
-    <p>Última actualización: 27 de septiembre de 2026</p>
+  <div class="wrap">
+    <header>
+      <div class="brand">🎯 Gazapo <span>Legal</span></div>
+      <div class="controls" role="group" aria-label="Language selector">
+        <button type="button" id="btnEs" class="pill active" onclick="setLang('es')">🇪🇸 Español</button>
+        <button type="button" id="btnEn" class="pill" onclick="setLang('en')">🇬🇧 English</button>
+      </div>
+    </header>
 
-    <h2>1. Información que Recopilamos</h2>
-    <p>Gazapo recopila lo mínimo para que el juego funcione:</p>
-    <ul>
-        <li><strong>Datos de juego:</strong> Progreso, racha, puntos, gemas, partidas jugadas y resultado por reto.</li>
-        <li><strong>Toques de juego:</strong> cada toque envía posición aproximada, segundo del vídeo e intento (sirve para saber si el gazapo está bien calibrado). Sin esto no hay puntuación.</li>
-        <li><strong>Datos de dispositivo:</strong> ID único generado aleatoriamente en tu dispositivo, tipo de dispositivo.</li>
-        <li><strong>Datos opcionales:</strong> Email (solo si vinculas Apple Sign In).</li>
-    </ul>
+    <!-- ===================== ESPAÑOL ===================== -->
+    <div id="lang-es">
+      <nav class="nav" aria-label="Secciones legales">
+        <a class="pill" href="#privacidad">🔒 Política de Privacidad</a>
+        <a class="pill" href="#terminos">📜 Términos de Uso</a>
+        <a class="pill" href="#aviso-legal">⚖️ Aviso Legal</a>
+      </nav>
 
-    <h2>2. Cómo Usamos tu Información</h2>
-    <ul>
-        <li><strong>Guardar progreso:</strong> Tu avance se guarda en tu dispositivo, con copia en el servidor del juego.</li>
-        <li><strong>Mejorar el juego:</strong> Analizar patrones de uso para optimizar la experiencia.</li>
-    </ul>
+      <section class="doc" id="privacidad">
+        <h1>Política de Privacidad (RGPD y LOPDGDD)</h1>
+        <div class="meta">Última actualización: 18 de diciembre de 2026 · Aplicable a Gazapo (iOS, Android y Web)</div>
+        <p>Esta Política de Privacidad explica cómo <strong>Gazapo</strong> recopila, utiliza, conserva y protege tus datos personales conforme al Reglamento (UE) 2016/679 (<strong>RGPD</strong>) y a la Ley Orgánica 3/2018 (<strong>LOPDGDD</strong>).</p>
 
-    <h2>3. Compartición de Información</h2>
-    <p>No vendemos tu información personal. Los datos viajan solo a:</p>
-    <ul>
-        <li><strong>Apple:</strong> Para autenticación con Apple Sign In (solo si lo usas).</li>
-        <li><strong>Cloudflare:</strong> Entrega de vídeos e imágenes (R2/CDN).</li>
-        <li><strong>Google AdMob:</strong> Anuncios con recompensa (solo si ves un anuncio voluntariamente para la 2ª vuelta o desbloquear vídeos). Google puede tratar el identificador publicitario de tu dispositivo para mostrar y medir anuncios, según su <a href="https://policies.google.com/privacy">política de privacidad</a>. En la UE se pide tu consentimiento antes (UMP) y en iOS la autorización de seguimiento (ATT). Puedes revisar tu elección cuando quieras en Perfil → Opciones de privacidad.</li>
-    </ul>
+        <h2>1. Responsable del tratamiento</h2>
+        <ul>
+          <li><strong>Servicio:</strong> Gazapo (aplicación móvil y web de retos visuales diarios).</li>
+          <li><strong>Contacto de privacidad y ejercicio de derechos:</strong> <a href="mailto:gazapoapp@gmail.com">gazapoapp@gmail.com</a> (y buzón de soporte <a href="mailto:privacy@gazapo.app">privacy@gazapo.app</a>).</li>
+        </ul>
 
-    <h2>4. Almacenamiento de Datos</h2>
-    <ul>
-        <li><strong>Local:</strong> Tu progreso se guarda en tu dispositivo (localStorage/IndexedDB).</li>
-        <li><strong>Servidor del juego:</strong> Copia de progreso y toques para que no los pierdas (SQLite local del operador; en producción, base de datos del servicio).</li>
-        <li><strong>R2:</strong> Solo vídeos e imágenes del juego, sin datos personales.</li>
-    </ul>
-    <p>Conservamos los datos de juego mientras juegues; al pedir la eliminación se borran en un máximo de 30 días.</p>
+        <h2>2. Qué datos recopilamos</h2>
+        <p>Gazapo aplica el principio de minimización de datos: puedes jugar sin registrarte ni crear cuenta.</p>
+        <ul>
+          <li><strong>Identificador técnico anónimo:</strong> UUID generado localmente en tu dispositivo para guardar tu progreso, racha, puntos, gemas y resultados por reto.</li>
+          <li><strong>Autenticación opcional (Sign in with Apple):</strong> si decides vincular tu cuenta desde Perfil, recibimos únicamente tu identificador único de Apple (<code>sub</code>) y, si eliges compartirlo, tu correo electrónico o correo privado de retransmisión de Apple.</li>
+          <li><strong>Datos de partida y calibración (marcajes):</strong> coordenadas normalizadas del toque, segundo del vídeo, intento y acierto/fallo, usados para validar tu partida y calibrar la dificultad de los retos.</li>
+          <li><strong>Notificaciones push (opcionales):</strong> token técnico de dispositivo (FCM/APNs) únicamente si concedes permiso para recibir el aviso del reto diario.</li>
+          <li><strong>Compras integradas:</strong> recibo o identificador de transacción devuelto por Apple App Store o Google Play para verificar en servidor la compra única <em>Pass sin anuncios</em> (<code>gazapo_no_ads</code>) o propinas voluntarias, así como gestionar posibles reembolsos. Gazapo nunca accede a los datos de tu tarjeta bancaria.</li>
+          <li><strong>Propuestas comunitarias y valoraciones (opcionales):</strong> nombre público/@usuario que tú indiques, valoraciones (1–5 estrellas) o ideas de retos que envíes voluntariamente.</li>
+          <li><strong>Datos técnicos y de publicidad:</strong> información técnica mínima del dispositivo y preferencias de consentimiento (UMP/RGPD) solo cuando eliges ver un anuncio voluntario con recompensa.</li>
+        </ul>
 
-    <h2>5. Tus Derechos</h2>
-    <p>Tienes derecho a:</p>
-    <ul>
-        <li>Acceder a tus datos personales</li>
-        <li>Solicitar la eliminación de tus datos</li>
-        <li>Desvincular tu cuenta de Apple</li>
-        <li>Solicitar la eliminación de tus datos (desde la app —Perfil → Borrar mi progreso— se borra este dispositivo; para borrar también la copia del servidor, escribe a privacy@gazapo.app)</li>
-    </ul>
-    <p>Para ejercer estos derechos, contacta con: <a href="mailto:privacy@gazapo.app">privacy@gazapo.app</a></p>
+        <h2>3. Finalidades y bases jurídicas (Art. 6 RGPD)</h2>
+        <ul>
+          <li><strong>Prestar el juego, guardar progreso, clasificaciones y verificar compras integradas:</strong> ejecución de la relación de servicio (Art. 6.1.b RGPD).</li>
+          <li><strong>Notificaciones push diarias y anuncios voluntarios con recompensa (personalizados o no personalizados en el EEE/UK):</strong> consentimiento expreso del usuario (Art. 6.1.a RGPD), revocable en cualquier momento desde Perfil → <em>Opciones de privacidad</em> o los ajustes del sistema operativo.</li>
+          <li><strong>Seguridad, prevención de fraude/anti-cheat, calibración de retos y estabilidad técnica:</strong> interés legítimo del responsable (Art. 6.1.f RGPD).</li>
+          <li><strong>Cumplimiento de obligaciones legales, fiscales y atención de derechos:</strong> obligación legal (Art. 6.1.c RGPD).</li>
+        </ul>
 
-    <h2>6. Datos de Menores</h2>
-    <p>Gazapo está diseñado para ser seguro para usuarios de todas las edades. No recopilamos intencionalmente datos de menores sin consentimiento parental.</p>
+        <h2>4. Encargados del tratamiento y terceros (subprocesadores)</h2>
+        <p>No vendemos tus datos personales. Solo se comunican datos estrictamente necesarios a los siguientes proveedores tecnológicos:</p>
+        <ul>
+          <li><strong>Cloudflare, Inc.</strong> (Workers, R2 y D1): entrega de vídeos, almacenamiento del servicio y seguridad perimetral.</li>
+          <li><strong>Google Firebase (Google LLC):</strong> entrega de notificaciones push (FCM) y telemetría técnica básica.</li>
+          <li><strong>Unity Technologies / ironSource LevelPlay:</strong> mediación y entrega de anuncios voluntarios con recompensa.</li>
+          <li><strong>Google AdMob / User Messaging Platform (Google LLC):</strong> gestión del consentimiento RGPD (UMP) y anuncios voluntarios con recompensa cuando estén activos.</li>
+          <li><strong>Apple Inc.:</strong> distribución de la app (App Store), Sign in with Apple y procesamiento de compras integradas (IAP).</li>
+          <li><strong>Google LLC (Google Play):</strong> distribución de la app en Android y procesamiento de compras integradas (IAP).</li>
+        </ul>
+        <p>Cuando algún proveedor trate datos fuera del Espacio Económico Europeo (p. ej., EE. UU.), la transferencia se ampara en el <strong>Marco de Privacidad de Datos UE-EE. UU. (DPF)</strong> o en las <strong>Cláusulas Contractuales Tipo (SCC)</strong> aprobadas por la Comisión Europea.</p>
 
-    <h2>7. Cambios a esta Política</h2>
-    <p>Podemos actualizar esta política periódicamente. Te notificaremos de cambios significativos.</p>
+        <h2>5. Plazos de conservación</h2>
+        <ul>
+          <li><strong>Marcajes detallados de toques:</strong> se purgan automáticamente de la base de datos a los <strong>30 días</strong>.</li>
+          <li><strong>Progreso de cuenta, racha y registros de partida:</strong> se conservan mientras utilices la app o hasta que solicites su supresión.</li>
+          <li><strong>Eliminación de cuenta y datos:</strong> puedes borrar tu progreso local al instante desde <em>Perfil → Borrar mi progreso</em>. Para eliminar también cualquier copia en servidor o desvincular Apple Sign-In, escríbenos a <a href="mailto:gazapoapp@gmail.com">gazapoapp@gmail.com</a> y lo ejecutaremos en un plazo máximo de <strong>30 días</strong> (salvo registros de facturación/compras exigidos por ley).</li>
+        </ul>
 
-    <h2>8. Contacto</h2>
-    <p>Para preguntas sobre privacidad: <a href="mailto:privacy@gazapo.app">privacy@gazapo.app</a></p>
+        <h2>6. Tus derechos (ARSOPOL)</h2>
+        <p>Puedes ejercer en cualquier momento tus derechos de <strong>Acceso, Rectificación, Supresión, Oposición, Portabilidad y Limitación del tratamiento</strong>, así como retirar tu consentimiento sin efecto retroactivo, escribiendo a <a href="mailto:gazapoapp@gmail.com">gazapoapp@gmail.com</a>. Asimismo, tienes derecho a presentar una reclamación ante la <strong>Agencia Española de Protección de Datos (AEPD)</strong> en <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a> o ante tu autoridad europea de control.</p>
 
-    <div class="updated">
-        Esta política está sujeta a cambios. Última actualización: 27 de septiembre de 2026
+        <h2>7. Protección de menores</h2>
+        <p>Gazapo está pensado para público general, pero no recopila conscientemente datos personales de menores por debajo de la edad mínima de consentimiento digital aplicable (14 años en España conforme a la LOPDGDD; 13–16 según país) sin autorización de sus padres o tutores legales. Si detectas que un menor ha facilitado datos sin permiso, escríbenos para eliminarlos de inmediato.</p>
+      </section>
+
+      <section class="doc" id="terminos">
+        <h1>Términos y Condiciones de Uso</h1>
+        <div class="meta">Última actualización: 18 de diciembre de 2026</div>
+
+        <h2>1. Objeto y aceptación</h2>
+        <p>Al descargar o utilizar <strong>Gazapo</strong> en iOS, Android o Web aceptas estos Términos de Uso. En dispositivos Apple, estos términos complementan el <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Contrato de Licencia de Usuario Final estándar de Apple (EULA)</a>.</p>
+
+        <h2>2. Uso del servicio y conducta</h2>
+        <ul>
+          <li>Gazapo ofrece un reto visual diario gratuito (1 vídeo al día con un error oculto de IA).</li>
+          <li>Queda prohibido manipular puntuaciones, automatizar envíos de partidas, eludir medidas anti-cheat, realizar ingeniería inversa no autorizada o interferir con los servidores del servicio.</li>
+          <li>Nos reservamos el derecho de anular puntuaciones fraudulentas o suspender cuentas que incumplan estas normas.</li>
+        </ul>
+
+        <h2>3. Compras integradas, reembolsos y anuncios voluntarios</h2>
+        <ul>
+          <li><strong>Pass sin anuncios (<code>gazapo_no_ads</code>):</strong> compra única <strong>no consumible</strong> que elimina los anuncios voluntarios y concede las mismas recompensas sin ver publicidad. El cobro lo gestionan exclusivamente Apple App Store o Google Play.</li>
+          <li><strong>Restauración de compras:</strong> puedes restaurar tu compra no consumible en cualquier dispositivo compatible con la misma cuenta de Apple ID o Google Play.</li>
+          <li><strong>Reembolsos:</strong> las solicitudes de reembolso se tramitan directamente a través de Apple App Store o Google Play conforme a sus políticas oficiales. En caso de reembolso aprobado por la tienda, el servidor desactivará automáticamente el estado <em>sin anuncios</em> asociado a dicha transacción.</li>
+          <li><strong>Propinas voluntarias:</strong> las compras consumibles de apoyo (p. ej., <code>gazapo_tip_*</code>) son voluntarias y no otorgan ventajas competitivas.</li>
+          <li><strong>Anuncios voluntarios:</strong> todos los anuncios del juego son voluntarios con recompensa (p. ej., segunda oportunidad diaria o desbloqueo de histórico).</li>
+        </ul>
+
+        <h2>4. Propiedad intelectual y contenido de usuarios (UGC)</h2>
+        <ul>
+          <li>El software, diseño, marca <em>Gazapo</em>, logotipos, gráficos y vídeos propios pertenecen a sus respectivos titulares y están protegidos por la normativa de propiedad intelectual.</li>
+          <li>Si envías propuestas de vídeos, ideas o comentarios a través de la comunidad o formularios de Gazapo, declaras tener derechos suficientes sobre lo aportado y concedes una licencia no exclusiva, mundial y gratuita para revisarlo, adaptarlo y, en su caso, publicarlo en el juego o redes con fines editoriales.</li>
+        </ul>
+
+        <h2>5. Disponibilidad, limitación de responsabilidad y ley aplicable</h2>
+        <p>Prestamos el servicio «tal cual» y trabajamos para mantenerlo disponible de forma continua, sin garantizar ausencia total de interrupciones puntuales de red o terceros. Estos términos se rigen por la legislación española y de la Unión Europea, respetando en todo caso las normas imperativas de protección al consumidor del país de residencia del usuario.</p>
+      </section>
+
+      <section class="doc" id="aviso-legal">
+        <h1>Aviso Legal (LSSI-CE)</h1>
+        <div class="meta">En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE)</div>
+        <ul>
+          <li><strong>Proyecto / Denominación:</strong> Gazapo App.</li>
+          <li><strong>Correo electrónico oficial de contacto:</strong> <a href="mailto:gazapoapp@gmail.com">gazapoapp@gmail.com</a> · Privacidad: <a href="mailto:privacy@gazapo.app">privacy@gazapo.app</a>.</li>
+          <li><strong>Objeto:</strong> aplicación de entretenimiento interactivo diario y comunidad asociada.</li>
+          <li><strong>Propiedad intelectual:</strong> queda prohibida la reproducción o explotación comercial no autorizada de los contenidos, código o marca Gazapo.</li>
+        </ul>
+      </section>
     </div>
+
+    <!-- ===================== ENGLISH ===================== -->
+    <div id="lang-en" class="hidden">
+      <nav class="nav" aria-label="Legal sections">
+        <a class="pill" href="#privacy">🔒 Privacy Policy</a>
+        <a class="pill" href="#terms">📜 Terms of Use</a>
+        <a class="pill" href="#legal-notice">⚖️ Legal Notice</a>
+      </nav>
+
+      <section class="doc" id="privacy">
+        <h1>Privacy Policy (GDPR &amp; LOPDGDD)</h1>
+        <div class="meta">Last updated: December 18, 2026 · Applies to Gazapo (iOS, Android, and Web)</div>
+        <p>This Privacy Policy explains how <strong>Gazapo</strong> collects, uses, retains, and protects your personal data under EU Regulation 2016/679 (<strong>GDPR</strong>) and Spanish Organic Law 3/2018 (<strong>LOPDGDD</strong>).</p>
+
+        <h2>1. Data Controller</h2>
+        <ul>
+          <li><strong>Service:</strong> Gazapo (daily visual AI-glitch mobile &amp; web game).</li>
+          <li><strong>Privacy &amp; rights contact:</strong> <a href="mailto:gazapoapp@gmail.com">gazapoapp@gmail.com</a> (support inbox: <a href="mailto:privacy@gazapo.app">privacy@gazapo.app</a>).</li>
+        </ul>
+
+        <h2>2. Data We Collect</h2>
+        <p>Gazapo follows strict data minimization: you can play without registering or creating an account.</p>
+        <ul>
+          <li><strong>Anonymous device identifier:</strong> a locally generated UUID used to save your progress, streak, stars, gems, and daily challenge results.</li>
+          <li><strong>Optional Sign in with Apple:</strong> if you choose to link your account in Profile, we only receive your unique Apple identifier (<code>sub</code>) and, if shared by you, your Apple email or private relay address.</li>
+          <li><strong>Gameplay &amp; tap telemetry:</strong> normalized tap coordinates, video timestamp, attempt number, and hit/miss status used to validate your game and calibrate puzzle difficulty.</li>
+          <li><strong>Optional push notifications:</strong> device push token (FCM/APNs) only if you grant permission for daily challenge reminders.</li>
+          <li><strong>In-app purchases:</strong> transaction receipt/token provided by Apple App Store or Google Play to verify server-side your non-consumable <em>No-Ads Pass</em> (<code>gazapo_no_ads</code>) or voluntary tips, and to handle refunds. Gazapo never sees or stores your payment card details.</li>
+          <li><strong>Optional community submissions &amp; ratings:</strong> public handle/nickname you provide, star ratings (1–5), or challenge suggestions you voluntarily submit.</li>
+          <li><strong>Technical &amp; ad consent data:</strong> minimal device info and GDPR/UMP consent preferences only when you voluntarily opt to watch a rewarded ad.</li>
+        </ul>
+
+        <h2>3. Purposes and Legal Bases (Art. 6 GDPR)</h2>
+        <ul>
+          <li><strong>Delivering the game, saving progress, leaderboards, and verifying in-app purchases:</strong> performance of a contract / service (Art. 6(1)(b) GDPR).</li>
+          <li><strong>Daily push reminders and voluntary rewarded ads (personalized or non-personalized in EEA/UK):</strong> your explicit consent (Art. 6(1)(a) GDPR), revocable anytime under Profile → <em>Privacy Options</em> or OS settings.</li>
+          <li><strong>Security, anti-cheat, challenge calibration, and technical stability:</strong> legitimate interest (Art. 6(1)(f) GDPR).</li>
+          <li><strong>Legal/tax compliance and handling data subject requests:</strong> legal obligation (Art. 6(1)(c) GDPR).</li>
+        </ul>
+
+        <h2>4. Processors and Third-Party Services</h2>
+        <p>We never sell your personal data. Only strictly necessary data is processed by:</p>
+        <ul>
+          <li><strong>Cloudflare, Inc.</strong> (Workers, R2, D1): video/media delivery, backend storage, and edge security.</li>
+          <li><strong>Google Firebase (Google LLC):</strong> push notification delivery (FCM) and basic technical diagnostics.</li>
+          <li><strong>Unity Technologies / ironSource LevelPlay:</strong> rewarded ad mediation and delivery.</li>
+          <li><strong>Google AdMob / User Messaging Platform (Google LLC):</strong> GDPR consent management (UMP) and voluntary rewarded ads when enabled.</li>
+          <li><strong>Apple Inc.:</strong> App Store distribution, Sign in with Apple, and In-App Purchase billing.</li>
+          <li><strong>Google LLC (Google Play):</strong> Android app distribution and In-App Purchase billing.</li>
+        </ul>
+        <p>Where data is processed outside the EEA (e.g., United States), transfers rely on the <strong>EU-US Data Privacy Framework (DPF)</strong> or European Commission <strong>Standard Contractual Clauses (SCCs)</strong>.</p>
+
+        <h2>5. Data Retention</h2>
+        <ul>
+          <li><strong>Detailed gameplay tap telemetry:</strong> automatically purged from our database after <strong>30 days</strong>.</li>
+          <li><strong>Account progress, streaks, and scores:</strong> kept while you use the app or until you request deletion.</li>
+          <li><strong>Account &amp; data deletion:</strong> you can erase local data immediately via <em>Profile → Reset progress</em>. To erase server-side copies or unlink Apple Sign-In, email <a href="mailto:gazapoapp@gmail.com">gazapoapp@gmail.com</a> and we will complete deletion within <strong>30 days</strong> (excluding records legally required for billing/tax compliance).</li>
+        </ul>
+
+        <h2>6. Your Rights</h2>
+        <p>Under the GDPR you have the right to <strong>Access, Rectification, Erasure, Objection, Data Portability, and Restriction of Processing</strong>, as well as the right to withdraw consent at any time, by emailing <a href="mailto:gazapoapp@gmail.com">gazapoapp@gmail.com</a>. You also have the right to lodge a complaint with the <strong>Spanish Data Protection Agency (AEPD)</strong> at <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a> or your local EU supervisory authority.</p>
+
+        <h2>7. Children's Privacy</h2>
+        <p>Gazapo is designed for general audiences and does not knowingly collect personal data from children under the applicable digital age of consent (14 in Spain; 13–16 depending on jurisdiction) without parental consent. Contact us if you believe a child provided data without permission and we will remove it promptly.</p>
+      </section>
+
+      <section class="doc" id="terms">
+        <h1>Terms of Use</h1>
+        <div class="meta">Last updated: December 18, 2026</div>
+
+        <h2>1. Scope &amp; Acceptance</h2>
+        <p>By downloading or using <strong>Gazapo</strong> on iOS, Android, or Web, you agree to these Terms of Use. On Apple devices, these terms supplement Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Standard End User License Agreement (EULA)</a>.</p>
+
+        <h2>2. Fair Use &amp; Conduct</h2>
+        <ul>
+          <li>Gazapo provides a free daily visual challenge (one short video per day with a hidden AI mistake).</li>
+          <li>You agree not to tamper with scores, automate gameplay submissions, bypass anti-cheat controls, reverse engineer the service without authorization, or disrupt our servers.</li>
+          <li>We may invalidate fraudulent scores or suspend accounts that violate these rules.</li>
+        </ul>
+
+        <h2>3. In-App Purchases, Refunds &amp; Rewarded Ads</h2>
+        <ul>
+          <li><strong>No-Ads Pass (<code>gazapo_no_ads</code>):</strong> a one-time <strong>non-consumable</strong> purchase that removes voluntary ads and grants the same in-game rewards without watching ads. Billing is handled exclusively by Apple App Store or Google Play.</li>
+          <li><strong>Restore purchases:</strong> you may restore your non-consumable purchase on any compatible device signed into the same Apple ID or Google Play account.</li>
+          <li><strong>Refunds:</strong> refund requests must be submitted directly to Apple App Store or Google Play under their official refund policies. If a store grants a refund, our server automatically revokes the <em>no-ads</em> entitlement associated with that transaction.</li>
+          <li><strong>Voluntary tips:</strong> consumable support purchases (e.g., <code>gazapo_tip_*</code>) are voluntary and grant no competitive advantage.</li>
+          <li><strong>Voluntary ads:</strong> all ads in Gazapo are opt-in rewarded ads (e.g., extra daily attempt or archive unlock).</li>
+        </ul>
+
+        <h2>4. Intellectual Property &amp; User-Generated Content (UGC)</h2>
+        <ul>
+          <li>The Gazapo app, brand, logos, artwork, and original videos are protected by intellectual property laws.</li>
+          <li>If you submit video ideas, feedback, or community content to Gazapo, you confirm you hold the necessary rights and grant us a non-exclusive, worldwide, royalty-free license to review, adapt, and optionally feature your submission in the game or social channels.</li>
+        </ul>
+
+        <h2>5. Availability, Liability &amp; Governing Law</h2>
+        <p>The service is provided "as is" without warranty of uninterrupted availability. These terms are governed by the laws of Spain and the European Union, without limiting any mandatory consumer protection rights applicable in your country of residence.</p>
+      </section>
+
+      <section class="doc" id="legal-notice">
+        <h1>Legal Notice (LSSI-CE)</h1>
+        <div class="meta">Pursuant to Spanish Law 34/2002 on Information Society Services and Electronic Commerce (LSSI-CE)</div>
+        <ul>
+          <li><strong>Service:</strong> Gazapo App.</li>
+          <li><strong>Official contact email:</strong> <a href="mailto:gazapoapp@gmail.com">gazapoapp@gmail.com</a> · Privacy: <a href="mailto:privacy@gazapo.app">privacy@gazapo.app</a>.</li>
+          <li><strong>Purpose:</strong> daily interactive visual challenge game and associated community.</li>
+          <li><strong>Intellectual property:</strong> unauthorized reproduction or commercial exploitation of Gazapo's code, brand, or media is prohibited.</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>© 2026 Gazapo · <a href="mailto:gazapoapp@gmail.com">gazapoapp@gmail.com</a></footer>
+  </div>
+
+  <script>
+    function setLang(l) {
+      var isEn = String(l || 'es').slice(0, 2).toLowerCase() === 'en';
+      document.documentElement.lang = isEn ? 'en' : 'es';
+      document.getElementById('lang-es').classList.toggle('hidden', isEn);
+      document.getElementById('lang-en').classList.toggle('hidden', !isEn);
+      document.getElementById('btnEs').classList.toggle('active', !isEn);
+      document.getElementById('btnEn').classList.toggle('active', isEn);
+    }
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var h = (location.hash || '').toLowerCase();
+      var fromHash = (h === '#privacy' || h === '#terms' || h === '#legal-notice') ? 'en' : '';
+      var lang = q.get('lang') || fromHash || (navigator.language || 'es');
+      setLang(lang);
+      if (location.hash) {
+        var el = document.querySelector(location.hash);
+        if (el) setTimeout(function () { el.scrollIntoView(); }, 40);
+      }
+    })();
+  </script>
 </body>
 </html>
